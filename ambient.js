@@ -114,10 +114,18 @@
       const tr = range.getBoundingClientRect();
       const cr = card.getBoundingClientRect();
       const gap = cr.left - tr.right;
-      if (gap > 190 && tr.top > 40 && tr.bottom < H - 40) {
+      // Fit the 2x2 star chart (readout above, names below) between the top bar
+      // and the lead paragraph, to the right of the name.
+      const bar = document.querySelector('.topbar');
+      const lead = document.querySelector('.hero .lead');
+      const top = (bar ? bar.getBoundingClientRect().bottom : 64) + 6;
+      const bottom = lead ? lead.getBoundingClientRect().top - 4 : tr.bottom + 40;
+      const fit = Math.min(1, (gap - 20) / 253, (bottom - top - 36) / 231);
+      if (fit > 0.5 && tr.top > 40 && bottom < H) {
+        spread = fit;
+        const size = 96 * fit;
         anchor.tx = (tr.right + cr.left) / 2;
-        anchor.ty = (tr.top + tr.bottom) / 2 + 6;
-        spread = Math.min(1, (gap - 40) / 230);
+        anchor.ty = top + 32 + size * 0.62 + size * 0.55;
         return;
       }
     }
