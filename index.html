@@ -259,7 +259,8 @@
                   <table class="spec-table">
                     <tr><th scope="row">vs DiffuSeq</th><td class="up">up to 400× faster</td></tr>
                     <tr><th scope="row">vs DINOISER, Difformer</th><td class="up">4× faster</td></tr>
-                    <tr><th scope="row">IWSLT14 De–En, 5 steps</th><td>27.98 → 31.17 BLEU<small>ablation, without vs with the fix</small></td></tr>
+                    <tr><th scope="row">IWSLT14 De–En, 5 steps</th><td class="up">27.98 → 31.17 BLEU<small>without vs with the fix</small></td></tr>
+                    <tr><th scope="row">GSM8K reasoning, 8 steps</th><td class="up">35.4 → 38.2% accuracy<small>Plaid-1B with DoT, without vs with the fix</small></td></tr>
                   </table>
                 </div>
               </div>
@@ -316,9 +317,10 @@
                 <div>
                   <p class="block-label">Result</p>
                   <table class="spec-table">
-                    <tr><th scope="row">Clothing-1M FID</th><td class="up">4.17<small>EDM 4.34 · TDSM 6.75, lower is better</small></td></tr>
-                    <tr><th scope="row">Extra inference cost</th><td>under 5%</td></tr>
-                    <tr><th scope="row">Retraining</th><td>none</td></tr>
+                    <tr><th scope="row">ImageNet-128, 20% noisy labels</th><td class="up">FID 30.03 → 26.66<small>base model vs SBDC, lower is better</small></td></tr>
+                    <tr><th scope="row">CIFAR-10, 50% symmetric noise</th><td class="up">class-wise FID 15.6<small>EDM 38.6 · TDSM 18.2</small></td></tr>
+                    <tr><th scope="row">CIFAR-10, 40% instance noise</th><td class="up">class-wise FID 13.6<small>EDM 29.7 · TDSM 18.1</small></td></tr>
+                    <tr><th scope="row">Extra inference cost</th><td>under 5%, no retraining</td></tr>
                   </table>
                 </div>
               </div>
@@ -432,6 +434,7 @@
                     <tr><th scope="row">Average MSE</th><td class="up">−4.3%<small>vs the strongest baseline</small></td></tr>
                     <tr><th scope="row">Inference time</th><td class="up">13.6–56.6% less</td></tr>
                     <tr><th scope="row">ETTm1, horizon 192</th><td class="up">0.644 → 0.354 MSE<small>full process vs early stop</small></td></tr>
+                    <tr><th scope="row">CRPS, ETTh1 · Exchange</th><td class="up">0.306 · 0.183<small>best other diffusion model 0.314 · 0.197</small></td></tr>
                   </table>
                 </div>
               </div>
@@ -475,6 +478,14 @@
                     <li>Train one CLIP expert per cluster, with batches drawn inside the cluster.</li>
                     <li>Use the experts to initialize a mixture-of-experts model, then train on all the data.</li>
                   </ol>
+                </div>
+                <div>
+                  <p class="block-label">Result</p>
+                  <table class="spec-table">
+                    <tr><th scope="row">Zero-shot classification, avg</th><td class="up">68.65%<small>CLIP-MoE 66.47 · fine-tuning 66.08</small></td></tr>
+                    <tr><th scope="row">Image–text retrieval, avg</th><td class="up">82.68<small>CLIP-MoE 82.29</small></td></tr>
+                    <tr><th scope="row">Training time vs CLIP-MoE</th><td class="up">72.5% less</td></tr>
+                  </table>
                 </div>
               </div>
 
@@ -560,7 +571,7 @@
     </section>
 
     <!-- ── Background ──────────────────────────────────────────────────── -->
-    <section class="section" id="background" aria-labelledby="bg-title" style="padding-top:0">
+    <section class="section" id="background" aria-labelledby="bg-title">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Background</p>
@@ -596,6 +607,13 @@
                 <p>Hanoi University of Science and Technology. GPA 3.8 / 4.0, top 10% of the cohort.</p>
               </li>
             </ol>
+
+            <h3>Also</h3>
+            <ul class="kit-list">
+              <li><b>Service</b><span>Reviewer, ICML 2026 and NeurIPS 2026</span></li>
+              <li><b>Languages</b><span>Vietnamese (native), English (IELTS 7.0)</span></li>
+              <li><b>Tools</b><span>Python, PyTorch, Hugging Face</span></li>
+            </ul>
           </div>
 
           <div class="cv-block">
@@ -612,12 +630,6 @@
               <li><h4>Score-based Discriminator Correction</h4><time>2025</time><p>Poster, ICCV 2025.</p></li>
             </ol>
 
-            <h3>Also</h3>
-            <ul class="kit-list">
-              <li><b>Service</b><span>Reviewer, ICML 2026 and NeurIPS 2026</span></li>
-              <li><b>Languages</b><span>Vietnamese (native), English (IELTS 7.0)</span></li>
-              <li><b>Tools</b><span>Python, PyTorch, Hugging Face</span></li>
-            </ul>
           </div>
         </div>
       </div>
