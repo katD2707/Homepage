@@ -40,7 +40,7 @@
   --hard-lg: 6px 6px 0 var(--shadow);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --wrap: 1160px;
+  --wrap: 1320px;
   --pad: clamp(16px, 4vw, 32px);
   --r-sm: 8px;
   --r: 10px;
@@ -1276,7 +1276,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
   color: var(--accent-ink);
 }
 .hero .work p { font-size: 15.5px; line-height: 1.5; color: var(--ink); }
-.hero .work a {
+.hero .work p a {
   font-weight: 700;
   color: var(--ink);
   text-decoration: underline;
@@ -1294,3 +1294,16 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
 @media (max-width: 560px) {
   .hero .work li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* wider hero so the text column ends near the spec card */
+@media (min-width: 1001px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr); gap: clamp(32px, 4vw, 56px); }
+  .hero .lead { max-width: 44ch; }
+  .hero .sub, .hero .goal { max-width: 72ch; }
+  .hero .portrait { aspect-ratio: 4 / 4.8; }
+}
+a.work-kind { color: var(--accent-ink); align-self: start; text-decoration: underline dotted 1.5px; text-underline-offset: 4px; }
+a.work-kind span { opacity: 0; transition: opacity .15s; }
+a.work-kind:hover { text-decoration-style: solid; }
+a.work-kind:hover span, a.work-kind:focus-visible span { opacity: 1; }
+@media (hover: none) { a.work-kind span { opacity: 1; } }
