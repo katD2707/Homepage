@@ -99,26 +99,41 @@
     <section class="hero" id="top" aria-labelledby="name">
       <div class="wrap hero-grid">
         <div data-reveal>
-          <p class="eyebrow">AI Research Resident · FPT Software AI Center · Hanoi</p>
+          <p class="eyebrow">Applying to PhD programs · Fall 2027</p>
           <h1 id="name">Nguyen Cong Dat</h1>
-          <p class="native" lang="vi">Nguyễn Công Đạt</p>
 
           <p class="lead">
-            Diffusion models build an output through many hidden steps.
-            I study <em>what happens inside those steps</em> to make
-            generation faster and easier to steer.
+            I research <em>diffusion models across modalities</em>. In every project I lead,
+            I first analyze how the model behaves and explain it, then propose a fix.
           </p>
           <p class="sub">
-            So far: images, text and time series. I studied Data Science and AI at
-            Hanoi University of Science and Technology.
+            BSc in Data Science and AI, Hanoi University of Science and Technology (GPA 3.8/4.0).
+            AI Research Resident at FPT Software AI Center, Vietnam.
           </p>
 
-          <ul class="venue-row" aria-label="Venues">
-            <li class="chip">ICCV 2025</li>
-            <li class="chip">ACL 2026 Findings</li>
-            <li class="chip">ICLR 2026</li>
-            <li class="chip">ICDM 2026</li>
+          <ul class="work" aria-label="Research by modality">
+            <li>
+              <span class="work-kind">Language</span>
+              <p><a href="#fastdiss">FastDiSS</a> fixes the training-inference mismatch of self-conditioning, so continuous diffusion language models write text in only a few steps.</p>
+            </li>
+            <li>
+              <span class="work-kind">Images</span>
+              <p><a href="#sbdc">SBDC</a> corrects diffusion models trained on noisy labels after training, without retraining them.</p>
+            </li>
+            <li>
+              <span class="work-kind">Time series</span>
+              <p><a href="#denoising-hurts">When Denoising Hurts</a> reads the intermediate predictions of DDPM/DDIM to stop sampling without labels, making forecasts both more accurate and faster.</p>
+            </li>
+            <li>
+              <span class="work-kind">Multimodal</span>
+              <p><a href="#scenariodiff">ScenarioDiff</a> guides time-series forecasts with LLM-written scenarios. <a href="#clipfmoe">CLIP-FMoE</a> scales vision-language representation learning.</p>
+            </li>
           </ul>
+
+          <p class="goal">
+            <b>For my PhD,</b> I want to build diffusion language models that are more
+            controllable, explainable and reliable.
+          </p>
 
           <div class="btn-row">
             <a class="btn btn-primary" href="mailto:dat27072002@gmail.com">
@@ -148,11 +163,11 @@
           <figure class="portrait">
             <img src="images/profile.jpg" alt="Portrait of Nguyen Cong Dat" width="863" height="1536" />
           </figure>
-          <span class="sticker" aria-hidden="true">First author · ICCV '25 · ACL '26</span>
+          <span class="sticker" aria-hidden="true">PhD applicant · Fall 2027</span>
           <table class="spec">
-            <tr><th scope="row">Role</th><td>AI Research Resident, FPT Software AI Center</td></tr>
-            <tr><th scope="row">Focus</th><td>Diffusion models across images, text and time series</td></tr>
-            <tr><th scope="row">Papers</th><td>4 accepted · 4 under review or preprint</td></tr>
+            <tr><th scope="row">Now</th><td>AI Research Resident, FPT Software AI Center</td></tr>
+            <tr><th scope="row">Degree</th><td>BSc Data Science and AI, HUST · GPA 3.8/4.0</td></tr>
+            <tr><th scope="row">Papers</th><td>4 accepted, 3 as first or co-first author</td></tr>
             <tr><th scope="row">Reviewer</th><td>ICML 2026, NeurIPS 2026</td></tr>
             <tr><th scope="row">Based in</th><td>Hanoi, Vietnam</td></tr>
           </table>
