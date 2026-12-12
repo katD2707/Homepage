@@ -31,8 +31,8 @@
     const panels = INPUTS.map((p, i) => {
       const g = Kit.svg('g', {}, svg);
       const x0 = X0 + i * (PW + GAP);
-      Kit.svg('rect', { x: x0 + 3, y: TOP - 8 + 3, width: PW, height: PH + 16, rx: 6, class: 'f-ink' }, g);
-      Kit.svg('rect', { x: x0, y: TOP - 8, width: PW, height: PH + 16, rx: 6, class: 'f-sheet k-ink', 'stroke-width': 1.5 }, g);
+      Kit.svg('rect', { x: x0 + 3, y: TOP - 8 + 3, width: PW, height: PH + 28, rx: 6, class: 'f-ink' }, g);
+      Kit.svg('rect', { x: x0, y: TOP - 8, width: PW, height: PH + 28, rx: 6, class: 'f-sheet k-ink', 'stroke-width': 1.5 }, g);
       T({ x: x0 + PW / 2, y: 20, 'text-anchor': 'middle', class: 't-label', style: 'font-size:13px', text: p.name }, g);
       Kit.svg('line', { x1: px(i, 1), x2: px(i, N), y1: bottom, y2: bottom, class: 'k-line', 'stroke-width': 1 }, g);
       [1, 10, 20, 30].forEach((n) => {

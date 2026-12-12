@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
-  <meta name="description" content="Nguyen Cong Dat works on how diffusion models sample: how many steps they need, where a correction helps, and when to stop. Papers at ICCV, ACL, ICLR and ICDM." />
+  <meta name="description" content="Nguyen Cong Dat, PhD applicant for Fall 2027. Diffusion models across images, text and time series: fewer steps, better guidance, knowing when to stop. Papers at ICCV, ACL, ICLR and ICDM." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nguyen Cong Dat · AI Researcher" />
   <meta property="og:description" content="How many steps a diffusion sampler needs, where a correction helps, and when to stop. Papers with small interactive figures." />
@@ -37,7 +37,7 @@
     "url": "https://katd2707.github.io/",
     "image": "https://katd2707.github.io/images/profile.jpg",
     "email": "mailto:dat27072002@gmail.com",
-    "jobTitle": "AI Research Resident",
+    "jobTitle": "AI Researcher",
     "affiliation": { "@type": "Organization", "name": "FPT Software AI Center" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hanoi University of Science and Technology" },
     "knowsAbout": ["Diffusion models", "Diffusion language models", "Multimodal learning", "Time series forecasting"],
@@ -103,12 +103,9 @@
           <h1 id="name">Nguyen Cong Dat</h1>
 
           <p class="lead">
-            I study diffusion models across modalities.
-            <em>Analyze the behavior first, then propose the idea.</em>
-          </p>
-          <p class="sub">
-            BSc in Data Science and AI, Hanoi University of Science and Technology (GPA 3.8/4.0).
-            AI Research Resident at FPT Software AI Center, Vietnam.
+            I study diffusion models across modalities, and I like to
+            <em>understand how a model behaves</em> before I try to fix it.
+            Physics was my first love, so I still lose hours reading about how the universe works.
           </p>
 
           <ul class="work" aria-label="Research by modality">
@@ -149,15 +146,14 @@
 
         <aside class="sheet sheet-shadow spec-card" aria-label="Profile summary" data-reveal>
           <div class="bar">
-            <span class="eyebrow">Spec sheet</span>
-            <span class="eyebrow">Rev. Dec 2026</span>
+            <span class="eyebrow" style="margin-left:auto">Rev. Dec 2026</span>
           </div>
           <figure class="portrait">
             <img src="images/profile.jpg" alt="Portrait of Nguyen Cong Dat" width="863" height="1536" />
           </figure>
           <span class="sticker" aria-hidden="true">PhD applicant · Fall 2027</span>
           <table class="spec">
-            <tr><th scope="row">Now</th><td>AI Research Resident, FPT Software AI Center</td></tr>
+            <tr><th scope="row">Recently</th><td>AI Research Resident, FPT Software AI Center, 2023–2026</td></tr>
             <tr><th scope="row">Degree</th><td>BSc Data Science and AI, HUST · GPA 3.8/4.0</td></tr>
             <tr><th scope="row">Papers</th><td>4 accepted, 3 as first or co-first author</td></tr>
             <tr><th scope="row">Reviewer</th><td>ICML 2026, NeurIPS 2026</td></tr>
@@ -380,7 +376,7 @@
                   <table class="spec-table">
                     <tr><th scope="row">Time-MMD Economy, MSE</th><td class="up">0.216<small>best baseline 0.237</small></td></tr>
                     <tr><th scope="row">Time-MMD Security, MSE</th><td class="up">74.80<small>best baseline 76.18</small></td></tr>
-                    <tr><th scope="row">Retraining</th><td>none</td></tr>
+                    <tr><th scope="row">Retraining for guidance</th><td>none</td></tr>
                   </table>
                 </div>
               </div>
@@ -432,10 +428,10 @@
                 <div>
                   <p class="block-label">Result</p>
                   <table class="spec-table">
-                    <tr><th scope="row">Average MSE</th><td class="up">−4.3%<small>vs the strongest baseline</small></td></tr>
+                    <tr><th scope="row">Average MSE, 8 benchmarks</th><td class="up">−4.3%<small>vs TimeMixer, the strongest baseline · −16.4% vs CNDiff</small></td></tr>
                     <tr><th scope="row">Inference time</th><td class="up">13.6–56.6% less</td></tr>
                     <tr><th scope="row">ETTm1, horizon 192</th><td class="up">0.644 → 0.354 MSE<small>full process vs early stop</small></td></tr>
-                    <tr><th scope="row">CRPS, ETTh1 · Exchange</th><td class="up">0.306 · 0.183<small>best other diffusion model 0.314 · 0.197</small></td></tr>
+                    <tr><th scope="row">CRPS, ETTh1 · Exchange</th><td>0.306 · 0.183<small>best other diffusion model 0.314 · 0.197. Full sampling is a bit better here (0.303 · 0.178): stopping early trades some diversity for accuracy.</small></td></tr>
                   </table>
                 </div>
               </div>
@@ -586,7 +582,7 @@
               <li>
                 <h4>AI Research Resident</h4>
                 <time>Aug 2023 – Aug 2026</time>
-                <p>FPT Software AI Center. Diffusion LMs, guidance for noisy data, early stopping.</p>
+                <p>FPT Software AI Center, with Hoang Thanh-Tung and Tung Kieu. Diffusion LMs, guidance for noisy data, early stopping.</p>
               </li>
               <li>
                 <h4>Research Assistant</h4>
@@ -603,7 +599,7 @@
             <h3>Education</h3>
             <ol class="entries">
               <li>
-                <h4>B.A. in Data Science and Artificial Intelligence</h4>
+                <h4>BSc in Data Science and Artificial Intelligence</h4>
                 <time>Oct 2020 – Oct 2024</time>
                 <p>Hanoi University of Science and Technology. GPA 3.8 / 4.0, top 10% of the cohort.</p>
               </li>
@@ -651,7 +647,6 @@
       </div>
       <div class="colophon">
         <span>Nguyen Cong Dat · Last updated December 2026</span>
-        <span>Hand-built, no framework. Figures are toys. Numbers come from the papers.</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

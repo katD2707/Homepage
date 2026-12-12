@@ -206,6 +206,7 @@
 
       const knob = Kit.svg('g', { tabindex: 0, role: 'slider', 'aria-label': 'Sampler position', 'aria-valuemin': 0, 'aria-valuemax': 100, style: 'cursor:grab;outline:none' }, svg);
       Kit.svg('rect', { x: -22, y: -22, width: 44, height: 44, fill: 'transparent' }, knob);
+      Kit.svg('rect', { x: -15, y: -17, width: 31, height: 35, rx: 8, class: 'f-none k-accent knob-focus', 'stroke-width': 2 }, knob);
       Kit.svg('rect', { x: -9, y: -11, width: 18, height: 22, rx: 5, class: 'f-ink', transform: 'translate(2.5 2.5)' }, knob);
       Kit.svg('rect', { x: -9, y: -11, width: 18, height: 22, rx: 5, class: 'f-accent k-ink', 'stroke-width': 1.5 }, knob);
       Kit.svg('line', { x1: -2.5, x2: -2.5, y1: -5, y2: 5, class: 'k-ink', 'stroke-width': 1.3 }, knob);

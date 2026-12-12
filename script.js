@@ -75,7 +75,7 @@
           if (api && api.stop) api.stop();
         }
       });
-    }, { rootMargin: '240px 0px' });
+    }, { rootMargin: '600px 0px' });
     figures.forEach((fig) => demoObserver.observe(fig));
   } else {
     figures.forEach(boot);

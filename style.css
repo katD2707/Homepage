@@ -60,7 +60,7 @@
   --line: #272a31;
   --line-strong: #3a3f49;
   --edge: #5b6170;
-  --shadow: #000000;
+  --shadow: #2c3039;
   --accent: #ff7a3d;
   --accent-ink: #ff9b6a;
   --accent-soft: #3a2216;
@@ -85,7 +85,7 @@
     --line: #272a31;
     --line-strong: #3a3f49;
     --edge: #5b6170;
-    --shadow: #000000;
+    --shadow: #2c3039;
     --accent: #ff7a3d;
     --accent-ink: #ff9b6a;
     --accent-soft: #3a2216;
@@ -539,6 +539,7 @@ strong { font-weight: 600; }
 
 .demo-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1194,7 +1195,18 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
 }
 
 @media (max-width: 860px) {
-  .nav { display: none; }
+  html { scroll-padding-top: 116px; }
+  .topbar .wrap { flex-wrap: wrap; row-gap: 4px; height: auto; padding-top: 10px; }
+  .nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 2px 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 7px 10px; font-size: 13.5px; white-space: nowrap; }
   .topbar .actions { margin-left: auto; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .spec-card { max-width: 440px; }
@@ -1318,3 +1330,7 @@ a.work-kind:hover span, a.work-kind:focus-visible span { opacity: 1; }
   pointer-events: none;
 }
 @media print { .ambient { display: none; } }
+
+/* keyboard focus for SVG sliders */
+.knob-focus { opacity: 0; transition: opacity .15s; }
+[role="slider"]:focus-visible .knob-focus { opacity: 1; }
