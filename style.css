@@ -1290,6 +1290,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
   font-size: 16.5px;
 }
 .hero .goal b { font-weight: 700; }
+.hero .work-next { margin-top: 12px; }
 @media (max-width: 560px) {
   .hero .work li { grid-template-columns: 1fr; gap: 4px; }
 }
