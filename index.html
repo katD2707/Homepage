@@ -3,32 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f6f4f2" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#100f0e" media="(prefers-color-scheme: dark)" />
-  <meta name="description" content="Nguyen Cong Dat is an AI researcher working on diffusion language models, multimodal learning, and time series analysis." />
+  <meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Nguyen Cong Dat works on how diffusion models sample: how many steps they need, where a correction helps, and when to stop. Papers at ICCV, ACL, ICLR and ICDM." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nguyen Cong Dat — AI Researcher" />
-  <meta property="og:description" content="Research on diffusion language models, multimodal learning, and time series analysis." />
+  <meta property="og:title" content="Nguyen Cong Dat · AI Researcher" />
+  <meta property="og:description" content="How many steps a diffusion sampler needs, where a correction helps, and when to stop. Papers with small interactive figures." />
   <meta property="og:image" content="https://katd2707.github.io/images/profile.jpg" />
   <meta property="og:url" content="https://katd2707.github.io/" />
-  <title>Nguyen Cong Dat — AI Researcher</title>
+  <title>Nguyen Cong Dat · AI Researcher</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%23ff6b2c' stroke='%2315161a' stroke-width='2'/%3E%3Cpath d='M10 8h7a8 8 0 0 1 0 16h-7z' fill='none' stroke='%2315161a' stroke-width='3.2'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
 
   <script>
-    // Applied before paint so the page never flashes the wrong theme.
     (() => {
-      // Reveal animations only apply when scripting is on, so the page is
-      // never left blank if script.js fails to load.
       document.documentElement.classList.add('js');
       try {
         const saved = localStorage.getItem('theme');
-        if (saved === 'dark' || saved === 'light') {
-          document.documentElement.dataset.theme = saved;
-        }
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
       } catch (error) { /* storage unavailable */ }
     })();
   </script>
@@ -44,7 +40,7 @@
     "jobTitle": "AI Research Resident",
     "affiliation": { "@type": "Organization", "name": "FPT Software AI Center" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hanoi University of Science and Technology" },
-    "knowsAbout": ["Diffusion language models", "Multimodal learning", "Time series analysis", "Generative models"],
+    "knowsAbout": ["Diffusion models", "Diffusion language models", "Multimodal learning", "Time series forecasting"],
     "sameAs": [
       "https://github.com/katD2707",
       "https://www.linkedin.com/in/%C4%91%E1%BA%A1t-nguy%E1%BB%85n-c%C3%B4ng-479453246/"
@@ -54,483 +50,631 @@
 </head>
 
 <body>
-  <canvas class="diffusion-canvas" data-diffusion-canvas aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-rail">
-      <a class="site-name" href="#about">
-        <span class="site-mark" aria-hidden="true"></span>
-        Nguyen Cong Dat
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Nguyen Cong Dat, back to top">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+          <rect class="frame" x="0.75" y="0.75" width="28.5" height="28.5" rx="7" />
+          <rect class="cell" x="5.2" y="7.4" width="2" height="2" rx="0.6" opacity=".45" />
+          <rect class="cell" x="7.6" y="12.8" width="2.2" height="2.2" rx="0.6" opacity=".6" />
+          <rect class="cell" x="4.8" y="17.6" width="1.8" height="1.8" rx="0.6" opacity=".35" />
+          <rect class="cell" x="8.4" y="20.4" width="2" height="2" rx="0.6" opacity=".5" />
+          <rect class="cell" x="12" y="6" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="16" y="6" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="12" y="10" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="20" y="10" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="12" y="14" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell cell-hot" x="20" y="14" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="12" y="18" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="20" y="18" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="12" y="22" width="3.4" height="3.4" rx="0.8" />
+          <rect class="cell" x="16" y="22" width="3.4" height="3.4" rx="0.8" />
+        </svg>
+        <span class="brand-name">Nguyen Cong Dat</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#about">About</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#thread">Thread</a>
+        <a href="#papers">Papers</a>
         <a href="#news">News</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
+        <a href="#next">Next</a>
         <a href="#background">Background</a>
       </nav>
 
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" />
-        </svg>
-      </button>
+      <div class="actions" style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-sm" href="assets/Nguyen-Cong-Dat-CV.pdf" target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" /></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" /></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-shell">
+  <main id="main">
 
-    <!-- ── Hero ─────────────────────────────────────────────── -->
-    <section class="hero" id="about" aria-labelledby="page-title">
-      <div class="hero-copy" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>AI Research Resident · FPT Software AI Center</p>
+    <!-- ── Hero ────────────────────────────────────────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <div data-reveal>
+          <p class="eyebrow">AI Research Resident · FPT Software AI Center · Hanoi</p>
+          <h1 id="name">Nguyen Cong Dat</h1>
+          <p class="native" lang="vi">Nguyễn Công Đạt</p>
 
-        <h1 id="page-title">Nguyen Cong Dat</h1>
-        <p class="pronunciation">Nguyễn Công Đạt</p>
+          <p class="lead">
+            Diffusion models build an output through many hidden steps.
+            I study <em>what happens inside those steps</em> to make
+            generation faster and easier to steer.
+          </p>
+          <p class="sub">
+            So far: images, text and time series. I studied Data Science and AI at
+            Hanoi University of Science and Technology.
+          </p>
 
-        <p class="lead">
-          I work on <strong>efficient and reliable generative models</strong> — shortening diffusion
-          inference, aligning training with inference, and holding quality under noisy supervision.
-        </p>
-        <p class="sub-lead">
-          My current focus is diffusion language models, multimodal learning, and time series analysis.
-          I hold a bachelor's degree in Data Science and Artificial Intelligence from
-          Hanoi University of Science and Technology.
-        </p>
+          <ul class="venue-row" aria-label="Venues">
+            <li class="chip">ICCV 2025</li>
+            <li class="chip">ACL 2026 Findings</li>
+            <li class="chip">ICLR 2026</li>
+            <li class="chip">ICDM 2026</li>
+          </ul>
 
-        <div class="pill-row" aria-label="Profile links">
-          <a class="pill pill-solid" href="mailto:dat27072002@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 7.1 5.3a2 2 0 0 0 2.2 0L20.2 7"/></svg>
-            Email
-          </a>
-          <a class="pill" href="https://github.com/katD2707" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-            GitHub
-          </a>
-          <a class="pill" href="https://www.linkedin.com/in/%C4%91%E1%BA%A1t-nguy%E1%BB%85n-c%C3%B4ng-479453246/" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.83v1.5h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>
-            LinkedIn
-          </a>
-          <a class="pill" href="assets/Nguyen-Cong-Dat-CV.pdf" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
-            CV
-          </a>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:dat27072002@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 7.1 5.3a2 2 0 0 0 2.2 0L20.2 7"/></svg>
+              Email me
+            </a>
+            <a class="btn" href="assets/Nguyen-Cong-Dat-CV.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+              CV (PDF)
+            </a>
+            <a class="btn" href="https://github.com/katD2707" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/%C4%91%E1%BA%A1t-nguy%E1%BB%85n-c%C3%B4ng-479453246/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm6.5 0h3.83v1.5h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-side" data-reveal>
-        <figure class="portrait">
-          <img src="images/profile.jpg" alt="Portrait of Nguyen Cong Dat" width="863" height="1536" />
+        <aside class="sheet sheet-shadow spec-card" aria-label="Profile summary" data-reveal>
+          <div class="bar">
+            <span class="eyebrow">Spec sheet</span>
+            <span class="eyebrow">Rev. Dec 2026</span>
+          </div>
+          <figure class="portrait">
+            <img src="images/profile.jpg" alt="Portrait of Nguyen Cong Dat" width="863" height="1536" />
+          </figure>
+          <span class="sticker" aria-hidden="true">First author · ICCV '25 · ACL '26</span>
+          <table class="spec">
+            <tr><th scope="row">Role</th><td>AI Research Resident, FPT Software AI Center</td></tr>
+            <tr><th scope="row">Focus</th><td>Diffusion models across images, text and time series</td></tr>
+            <tr><th scope="row">Papers</th><td>4 accepted · 4 under review or preprint</td></tr>
+            <tr><th scope="row">Reviewer</th><td>ICML 2026, NeurIPS 2026</td></tr>
+            <tr><th scope="row">Based in</th><td>Hanoi, Vietnam</td></tr>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── Thread ──────────────────────────────────────────────────────── -->
+    <section class="section" id="thread" aria-labelledby="thread-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The idea</p>
+          <h2 id="thread-title">One sampler, three kinds of data</h2>
+          <p class="intro">Each paper picks a moment in the denoising process and changes what happens there.</p>
+        </div>
+
+        <div class="questions" data-reveal>
+          <article class="question q-steps">
+            <span class="chip"><span class="dot"></span>text</span>
+            <h3>How few steps are enough?</h3>
+            <p>Five instead of hundreds, if training accounts for the sampler's mistakes.</p>
+            <div class="refs"><a href="#fastdiss">FastDiSS</a></div>
+          </article>
+          <article class="question q-guide">
+            <span class="chip"><span class="dot"></span>images · time series</span>
+            <h3>Where should a nudge go?</h3>
+            <p>Mid-run. A small push there fixes the class, or bends a forecast toward the news.</p>
+            <div class="refs"><a href="#sbdc">SBDC</a><a href="#scenariodiff">ScenarioDiff</a></div>
+          </article>
+          <article class="question q-stop">
+            <span class="chip"><span class="dot"></span>time series</span>
+            <h3>When should it stop?</h3>
+            <p>Before the end. The last steps can make a forecast worse.</p>
+            <div class="refs"><a href="#denoising-hurts">When Denoising Hurts</a><a href="#overthinking">Overthinking</a></div>
+          </article>
+        </div>
+
+        <figure class="demo trajectory" data-demo="trajectory" data-reveal aria-labelledby="fig1-cap">
+          <div class="demo-head">
+            <span>Fig. 1 · One sampler, three kinds of data</span>
+            <span class="tag">toy data</span>
+          </div>
+          <div class="demo-stage">
+            <p class="demo-poster">Three lanes (text, images, time series) going from noise to output on one timeline. Needs JavaScript.</p>
+          </div>
+          <div class="demo-controls"></div>
+          <figcaption id="fig1-cap">
+            Drag from noise to the end, then switch on each paper's fix. Made from formulas, not trained models.
+          </figcaption>
         </figure>
-        <dl class="fact-strip">
-          <div><dt>Based in</dt><dd>Hanoi, Vietnam</dd></div>
-          <div><dt>Venues</dt><dd>ICDM · ACL · ICLR · ICCV</dd></div>
-          <div><dt>Reviewing</dt><dd>ICML &amp; NeurIPS 2026</dd></div>
-        </dl>
       </div>
     </section>
 
-    <!-- ── News ─────────────────────────────────────────────── -->
-    <section class="section" id="news" aria-labelledby="news-title">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Updates</p>
-        <h2 id="news-title">News</h2>
-      </div>
+    <!-- ── Papers ──────────────────────────────────────────────────────── -->
+    <section class="section" id="papers" aria-labelledby="papers-title" style="padding-top:clamp(24px,4vw,48px)">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Papers</p>
+          <h2 id="papers-title">One takeaway per paper</h2>
+          <p class="intro">
+            Figures are toys you can play with. Numbers come from the papers.
+            <span style="color:var(--ink);font-weight:600">Bold</span> is me, <span style="color:var(--accent-ink);font-weight:600">*</span> equal contribution.
+          </p>
+        </div>
 
-      <ol class="timeline" data-reveal>
-        <li>
-          <time datetime="2026">2026</time>
-          <p><a href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener noreferrer">ScenarioDiff</a> was accepted to <strong>ICDM 2026</strong>.</p>
-        </li>
-        <li>
-          <time datetime="2026">2026</time>
-          <p><a href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener noreferrer">FastDiSS</a> was accepted to <strong>Findings of ACL 2026</strong>.</p>
-        </li>
-        <li>
-          <time datetime="2026">2026</time>
-          <p>Serving as a reviewer for <strong>ICML 2026</strong> and <strong>NeurIPS 2026</strong>.</p>
-        </li>
-        <li>
-          <time datetime="2026">2026</time>
-          <p><a href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener noreferrer">CLIP-FMoE</a> was accepted to <strong>ICLR 2026</strong>.</p>
-        </li>
-        <li>
-          <time datetime="2025">2025</time>
-          <p><a href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener noreferrer">SBDC</a> was accepted to <strong>ICCV 2025</strong>.</p>
-        </li>
-        <li>
-          <time datetime="2024">2024</time>
-          <p>Received the <strong>Best Presentation Award</strong> from the School of Information and Communication Technology, HUST.</p>
-        </li>
-      </ol>
+        <div class="manuals">
+
+          <!-- 01 FastDiSS -->
+          <article class="manual" id="fastdiss" aria-labelledby="fastdiss-title" data-reveal>
+            <div class="manual-top">
+              <span class="numeral" aria-hidden="true">01</span>
+              <div class="meta">
+                <span class="role">First author</span>
+                <span class="chip q-steps"><span class="dot"></span>text</span>
+              </div>
+              <span class="sticker">ACL 2026 · Findings</span>
+            </div>
+            <p class="takeaway">Train on the mistakes the sampler will make, and a few steps are enough.</p>
+            <h3 id="fastdiss-title"><a href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener"><span class="short">FastDiSS:</span> Few-step Match Many-step Diffusion Language Model on Sequence-to-Sequence Generation</a></h3>
+            <p class="authors"><span class="me">Dat Nguyen-Cong</span>, Tung Kieu, Hoang Thanh-Tung</p>
+
+            <div class="manual-body">
+              <div class="manual-text">
+                <div>
+                  <p class="block-label">Problem</p>
+                  <p>Self-conditioning feeds the model its own previous guess. With few steps that guess is rough, and the text falls apart.</p>
+                </div>
+                <div>
+                  <p class="block-label">Fix</p>
+                  <ol class="steps">
+                    <li>Perturb the guess in training, so the model learns to repair it.</li>
+                    <li>Add more noise to tokens the model already gets right.</li>
+                    <li>Raise that noise in stages as training goes on.</li>
+                  </ol>
+                </div>
+                <div>
+                  <p class="block-label">Result</p>
+                  <table class="spec-table">
+                    <tr><th scope="row">vs DiffuSeq</th><td class="up">up to 400× faster</td></tr>
+                    <tr><th scope="row">vs DINOISER, Difformer</th><td class="up">4× faster</td></tr>
+                    <tr><th scope="row">IWSLT14 De–En, 5 steps</th><td>27.98 → 31.17 BLEU<small>ablation, without vs with the fix</small></td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <figure class="demo" data-demo="fastdiss" aria-labelledby="fig2-cap">
+                <div class="demo-head"><span>Fig. 2 · Few steps, same sentence</span><span class="tag">toy model</span></div>
+                <div class="demo-stage"><p class="demo-poster">Translating a German sentence with few network calls: plain self-conditioning against FastDiSS. Needs JavaScript.</p></div>
+                <div class="demo-controls"></div>
+                <figcaption id="fig2-cap">
+                  Translating "ein kleiner Vogel singt". Each card is one output token's embedding, rounded to the
+                  nearest word. Drag the calls down: plain self-conditioning starts repeating "the", FastDiSS keeps the sentence.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="manual-foot">
+              <a class="btn btn-sm" href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener">arXiv</a>
+              <a class="btn btn-sm" href="images/Pipeline_fastdiss.pdf" target="_blank" rel="noopener">Pipeline (PDF)</a>
+              <details>
+                <summary>Figure from the paper</summary>
+                <img src="images/pipeline_fastdiss.png" alt="FastDiSS pipeline: MANS rescales the timestep for correctly reconstructed tokens, LINS perturbs the self-conditioning input, and both feed the denoiser during training" width="1000" height="443" loading="lazy" decoding="async" />
+              </details>
+            </div>
+          </article>
+
+          <!-- 02 SBDC -->
+          <article class="manual" id="sbdc" aria-labelledby="sbdc-title" data-reveal>
+            <div class="manual-top">
+              <span class="numeral" aria-hidden="true">02</span>
+              <div class="meta">
+                <span class="role">First author</span>
+                <span class="chip q-guide"><span class="dot"></span>images</span>
+              </div>
+              <span class="sticker">ICCV 2025</span>
+            </div>
+            <p class="takeaway">Fix a model trained on wrong labels, without retraining it.</p>
+            <h3 id="sbdc-title"><a href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener">Guiding Noisy Label Diffusion Models with <span class="short">Score-based Discriminator Correction</span></a></h3>
+            <p class="authors"><span class="me">Dat Nguyen-Cong</span>, Hieu Tran Bao, Hoang Thanh-Tung</p>
+
+            <div class="manual-body">
+              <div class="manual-text">
+                <div>
+                  <p class="block-label">Problem</p>
+                  <p>Trained on mislabeled images, a diffusion model sometimes generates the wrong class. Retraining costs as much as the original run.</p>
+                </div>
+                <div>
+                  <p class="block-label">Fix</p>
+                  <ol class="steps">
+                    <li>Train a small discriminator: does this noisy image match its label?</li>
+                    <li>While sampling, add its gradient to the model's score.</li>
+                    <li>Only in the middle steps, where the class gets decided.</li>
+                  </ol>
+                </div>
+                <div>
+                  <p class="block-label">Result</p>
+                  <table class="spec-table">
+                    <tr><th scope="row">Clothing-1M FID</th><td class="up">4.17<small>EDM 4.34 · TDSM 6.75, lower is better</small></td></tr>
+                    <tr><th scope="row">Extra inference cost</th><td>under 5%</td></tr>
+                    <tr><th scope="row">Retraining</th><td>none</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <figure class="demo" data-demo="sbdc" aria-labelledby="fig3-cap">
+                <div class="demo-head"><span>Fig. 3 · Asked for a 3, got an 8</span><span class="tag">toy model</span></div>
+                <div class="demo-stage"><p class="demo-poster">A tiny pixel diffusion model asked for the digit 3; guidance turns its wrong 8s into 3s. Needs JavaScript.</p></div>
+                <div class="demo-controls"></div>
+                <figcaption id="fig3-cap">
+                  A tiny pixel-space diffusion model, trained on 3s and 8s with 40% of labels flipped, asked for a 3
+                  sixteen times. Guide in the middle steps and the 8s turn into 3s. Early or late helps less.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="manual-foot">
+              <a class="btn btn-sm" href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener">arXiv</a>
+              <a class="btn btn-sm" href="images/pipeline_sbdc.pdf" target="_blank" rel="noopener">Pipeline (PDF)</a>
+              <details>
+                <summary>Figure from the paper</summary>
+                <img src="images/pipeline_sbdc.png" alt="SBDC pipeline: a noise detector splits clean and corrupt pairs, SiMix mixes features, a discriminator is trained adversarially, and its output corrects the conditional score network" width="1800" height="685" loading="lazy" decoding="async" />
+              </details>
+            </div>
+          </article>
+
+          <!-- 03 ScenarioDiff -->
+          <article class="manual" id="scenariodiff" aria-labelledby="scenariodiff-title" data-reveal>
+            <div class="manual-top">
+              <span class="numeral" aria-hidden="true">03</span>
+              <div class="meta">
+                <span class="role">Co-first author</span>
+                <span class="chip q-guide"><span class="dot"></span>time series + news</span>
+              </div>
+              <span class="sticker">ICDM 2026</span>
+            </div>
+            <p class="takeaway">Let the language model write the story, not the numbers.</p>
+            <h3 id="scenariodiff-title"><a href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener"><span class="short">ScenarioDiff:</span> A Scenario-level Guidance Framework for Multimodal Time Series Forecasting</a></h3>
+            <p class="authors">Tuan-Binh Tran<span class="eq">*</span>, <span class="me">Dat Nguyen-Cong</span><span class="eq">*</span>, Duc-Trong Le, Thanh Trung Huynh, Tung Kieu</p>
+
+            <div class="manual-body">
+              <div class="manual-text">
+                <div>
+                  <p class="block-label">Problem</p>
+                  <p>News moves prices, but asking an LLM to output the forecast numbers directly is unreliable.</p>
+                </div>
+                <div>
+                  <p class="block-label">Fix</p>
+                  <ol class="steps">
+                    <li>LLM agents read the news and write a scenario.</li>
+                    <li>The scenario becomes a few anchors: a time and a likely range.</li>
+                    <li>While sampling, pull the forecast through the anchors, with no retraining.</li>
+                  </ol>
+                </div>
+                <div>
+                  <p class="block-label">Result</p>
+                  <table class="spec-table">
+                    <tr><th scope="row">Time-MMD Economy, MSE</th><td class="up">0.216<small>best baseline 0.237</small></td></tr>
+                    <tr><th scope="row">Time-MMD Security, MSE</th><td class="up">74.80<small>best baseline 76.18</small></td></tr>
+                    <tr><th scope="row">Retraining</th><td>none</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <figure class="demo" data-demo="scenariodiff" aria-labelledby="fig4-cap">
+                <div class="demo-head"><span>Fig. 4 · The news bends the forecast</span><span class="tag">toy model</span></div>
+                <div class="demo-stage"><p class="demo-poster">A fan of sampled forecasts with draggable anchor bands. Needs JavaScript.</p></div>
+                <div class="demo-controls"></div>
+                <figcaption id="fig4-cap">
+                  Pick a scenario, raise the guidance, or drag a band. Paths bend through the anchors and stay free
+                  in between. The text is canned, no LLM runs here.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="manual-foot">
+              <a class="btn btn-sm" href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </article>
+
+          <!-- 04 When Denoising Hurts -->
+          <article class="manual" id="denoising-hurts" aria-labelledby="dh-title" data-reveal>
+            <div class="manual-top">
+              <span class="numeral" aria-hidden="true">04</span>
+              <div class="meta">
+                <span class="role">First author</span>
+                <span class="chip q-stop"><span class="dot"></span>time series</span>
+              </div>
+              <span class="sticker sticker-warn">Under review</span>
+            </div>
+            <p class="takeaway">The final denoising steps can hurt a forecast, so stop before them.</p>
+            <h3 id="dh-title"><a href="https://arxiv.org/abs/2608.14067" target="_blank" rel="noopener"><span class="short">When Denoising Hurts:</span> Rethinking the Terminal Step of Diffusion Time Series Forecasters</a></h3>
+            <p class="authors"><span class="me">Dat Nguyen-Cong</span>, Luong Tran, Tung Kieu</p>
+
+            <div class="manual-body">
+              <div class="manual-text">
+                <div>
+                  <p class="block-label">Problem</p>
+                  <p>Late steps add fine detail, but they slowly pull the overall trend off course.</p>
+                </div>
+                <div>
+                  <p class="block-label">Fix</p>
+                  <ol class="steps">
+                    <li>Find the turning point without labels, from how predictions change step to step.</li>
+                    <li>Stop sampling there.</li>
+                    <li>Train mostly on the steps before it.</li>
+                  </ol>
+                </div>
+                <div>
+                  <p class="block-label">Result</p>
+                  <table class="spec-table">
+                    <tr><th scope="row">Average MSE</th><td class="up">−4.3%<small>vs the strongest baseline</small></td></tr>
+                    <tr><th scope="row">Inference time</th><td class="up">13.6–56.6% less</td></tr>
+                    <tr><th scope="row">ETTm1, horizon 192</th><td class="up">0.644 → 0.354 MSE<small>full process vs early stop</small></td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <figure class="demo" data-demo="denoising" aria-labelledby="fig5-cap">
+                <div class="demo-head"><span>Fig. 5 · Stop before it drifts</span><span class="tag">toy model</span></div>
+                <div class="demo-stage"><p class="demo-poster">A forecast and its error across the reverse process, with a draggable stop handle. Needs JavaScript.</p></div>
+                <div class="demo-controls"></div>
+                <figcaption id="fig5-cap">
+                  Drag the handle through a toy forecaster. Error drops, bottoms out, then climbs. Press "find t<sub>δ</sub>":
+                  the label-free blue curve finds the bottom.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="manual-foot">
+              <a class="btn btn-sm" href="https://arxiv.org/abs/2608.14067" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </article>
+
+          <!-- 05 CLIP-FMoE -->
+          <article class="manual" id="clipfmoe" aria-labelledby="clip-title" data-reveal>
+            <div class="manual-top">
+              <span class="numeral" aria-hidden="true">05</span>
+              <div class="meta">
+                <span class="role role-soft">Co-author</span>
+                <span class="chip q-scale"><span class="dot"></span>images + text</span>
+              </div>
+              <span class="sticker">ICLR 2026</span>
+            </div>
+            <p class="takeaway">Train each expert on its own topic first, then merge them.</p>
+            <h3 id="clip-title"><a href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener"><span class="short">CLIP-FMoE:</span> Scalable CLIP via Fused Mixture-of-Experts with Enforced Specialization</a></h3>
+            <p class="authors">Luong Tran, Lan-Cuong Nguyen, Huynh Dang Nguyen, <span class="me">Dat Nguyen-Cong</span>, Dung D. Le, Van Nguyen</p>
+
+            <div class="manual-body">
+              <div class="manual-text">
+                <div>
+                  <p class="block-label">Recipe</p>
+                  <ol class="steps">
+                    <li>Cluster image–caption pairs by topic, in two levels.</li>
+                    <li>Train one CLIP expert per cluster, with batches drawn inside the cluster.</li>
+                    <li>Use the experts to initialize a mixture-of-experts model, then train on all the data.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <figure class="demo" data-demo="clipfmoe" aria-labelledby="fig6-cap">
+                <div class="demo-head"><span>Fig. 6 · Experts first, then fuse</span><span class="tag">toy data</span></div>
+                <div class="demo-stage"><p class="demo-poster">Image–caption pairs splitting into topic clusters, one expert per cluster, then a fused mixture-of-experts layer. Needs JavaScript.</p></div>
+                <div class="demo-controls"></div>
+                <figcaption id="fig6-cap">
+                  Pairs are clustered into topics and each cluster trains one expert. In stage 2, a batch from one
+                  topic has harder negatives than a random batch.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="manual-foot">
+              <a class="btn btn-sm" href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener">OpenReview</a>
+              <a class="btn btn-sm" href="images/pipeline_clipfmoe.pdf" target="_blank" rel="noopener">Pipeline (PDF)</a>
+              <details>
+                <summary>Figure from the paper</summary>
+                <img src="images/pipeline_clipfmoe.png" alt="CLIP-FMoE pipeline: two-level semantic clustering, per-cluster training of fused dense layers with a constrained sampler, then initializing fused MoE layers and training with a normal sampler" width="2400" height="929" loading="lazy" decoding="async" />
+              </details>
+            </div>
+          </article>
+        </div>
+
+        <!-- Preprints -->
+        <div class="minor" data-reveal>
+          <h3>Preprints and work under review</h3>
+          <div class="minor-grid">
+            <ul class="minor-list">
+              <li id="overthinking">
+                <span class="status pre">Preprint</span>
+                <p class="title"><a class="link" href="https://arxiv.org/abs/2502.10954" target="_blank" rel="noopener">Learning to Stop Overthinking at Test Time</a></p>
+                <p class="authors">Hieu Tran Bao<span class="eq">*</span>, <span class="me">Nguyen Cong Dat</span><span class="eq">*</span>, Nguyen Duc Anh, Hoang Thanh-Tung</p>
+                <p class="minor-note">
+                  Recurrent networks can think too long. A label-free rotation task tells each input when to stop.
+                  CIFAR10-C (severity 5): 52.54% vs 39.58% for ResNet, with 6× fewer parameters.
+                </p>
+              </li>
+              <li>
+                <span class="status">Under review</span>
+                <p class="title">SyNC: Balancing Fidelity and Diversity of Synthetic Data Representations in CLIP-based Few-Shot Learning</p>
+                <p class="authors">Thanh Duc Pham, Lan-Cuong Nguyen, <span class="me">Dat Nguyen-Cong</span>, Dung D. Le, Minh-Tan Pham</p>
+              </li>
+              <li>
+                <span class="status">Submitted</span>
+                <p class="title">On the Effect of Noisy Data in Diffusion Models</p>
+                <p class="authors"><span class="me">Dat Nguyen-Cong</span>, Hoang Thanh-Tung</p>
+              </li>
+            </ul>
+
+            <figure class="demo" data-demo="overthinking" aria-labelledby="fig7-cap">
+              <div class="demo-head"><span>Fig. 7 · Each input stops at its own step</span><span class="tag">toy curves</span></div>
+              <div class="demo-stage"><p class="demo-poster">Accuracy against iteration for an easy, a medium and a hard input. Needs JavaScript.</p></div>
+              <div class="demo-controls"></div>
+              <figcaption id="fig7-cap">
+                A fixed count is too short for hard inputs and too long for easy ones. The blue rotation signal
+                needs no labels and peaks near each input's best step.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ── Research ─────────────────────────────────────────── -->
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Research</p>
-        <h2 id="research-title">Current directions</h2>
-        <p class="section-intro">
-          My broader goal is to make generative models more practical: fewer sampling steps,
-          steadier behaviour under imperfect data, and representations that hold up across modalities.
-        </p>
-      </div>
-
-      <div class="topic-grid" data-reveal>
-        <article class="topic-card">
-          <figure class="topic-figure">
-            <svg viewBox="0 0 320 170" role="img" aria-label="Scattered noisy tokens resolving into an ordered sequence over denoising steps">
-              <g class="fig-faint">
-                <path d="M16 142h288" />
-                <path d="M118 28v114M206 28v114" stroke-dasharray="3 5" />
-              </g>
-              <g class="fig-noise">
-                <rect x="24" y="44" width="11" height="11" rx="2.5" transform="rotate(18 29 49)" />
-                <rect x="52" y="30" width="9" height="9" rx="2" transform="rotate(-24 56 34)" />
-                <rect x="34" y="78" width="12" height="12" rx="3" transform="rotate(35 40 84)" />
-                <rect x="72" y="60" width="10" height="10" rx="2.5" transform="rotate(-12 77 65)" />
-                <rect x="20" y="106" width="9" height="9" rx="2" transform="rotate(42 24 110)" />
-                <rect x="60" y="112" width="11" height="11" rx="2.5" transform="rotate(-33 65 117)" />
-                <rect x="88" y="94" width="9" height="9" rx="2" transform="rotate(21 92 98)" />
-                <rect x="94" y="34" width="11" height="11" rx="2.5" transform="rotate(-8 99 39)" />
-                <rect x="46" y="54" width="8" height="8" rx="2" transform="rotate(50 50 58)" />
-                <rect x="80" y="126" width="9" height="9" rx="2" transform="rotate(-18 84 130)" />
-              </g>
-              <g class="fig-mid">
-                <rect x="130" y="48" width="12" height="12" rx="3" transform="rotate(9 136 54)" />
-                <rect x="152" y="70" width="12" height="12" rx="3" transform="rotate(-6 158 76)" />
-                <rect x="132" y="94" width="12" height="12" rx="3" transform="rotate(-11 138 100)" />
-                <rect x="174" y="52" width="12" height="12" rx="3" transform="rotate(5 180 58)" />
-                <rect x="172" y="100" width="12" height="12" rx="3" transform="rotate(-4 178 106)" />
-                <rect x="152" y="26" width="11" height="11" rx="3" transform="rotate(14 157 31)" />
-              </g>
-              <g class="fig-solid">
-                <rect x="218" y="72" width="14" height="14" rx="3.5" />
-                <rect x="238" y="72" width="14" height="14" rx="3.5" />
-                <rect x="258" y="72" width="14" height="14" rx="3.5" />
-                <rect x="278" y="72" width="14" height="14" rx="3.5" />
-              </g>
-              <g class="fig-accent">
-                <rect x="218" y="72" width="14" height="14" rx="3.5" />
-                <rect x="278" y="72" width="14" height="14" rx="3.5" />
-              </g>
-              <g class="fig-line">
-                <path d="M104 100q48 34 104 -8" marker-mid="none" />
-                <path d="M196 88l10 4-9 5" />
-              </g>
-              <g class="fig-tick">
-                <circle cx="46" cy="158" r="2.4" /><circle cx="118" cy="158" r="2.4" />
-                <circle cx="206" cy="158" r="2.4" /><circle cx="285" cy="158" r="2.4" />
-              </g>
-            </svg>
-          </figure>
-          <div class="topic-body">
-            <span class="topic-index">01</span>
-            <h3>Diffusion language models</h3>
-            <p>Few-step generation and tighter training–inference alignment for efficient sequence-to-sequence models.</p>
-            <ul class="tag-row"><li>few-step sampling</li><li>seq2seq</li></ul>
-          </div>
-        </article>
-
-        <article class="topic-card">
-          <figure class="topic-figure">
-            <svg viewBox="0 0 320 170" role="img" aria-label="Visual, textual and temporal inputs converging into one shared representation">
-              <g class="fig-solid">
-                <rect x="24" y="22" width="11" height="11" rx="2" /><rect x="39" y="22" width="11" height="11" rx="2" /><rect x="54" y="22" width="11" height="11" rx="2" />
-                <rect x="24" y="37" width="11" height="11" rx="2" /><rect x="39" y="37" width="11" height="11" rx="2" /><rect x="54" y="37" width="11" height="11" rx="2" />
-              </g>
-              <g class="fig-noise">
-                <rect x="24" y="74" width="44" height="7" rx="3.5" /><rect x="24" y="86" width="34" height="7" rx="3.5" /><rect x="24" y="98" width="41" height="7" rx="3.5" />
-              </g>
-              <g class="fig-line">
-                <path d="M24 138v-6M31 138v-14M38 138v-22M45 138v-11M52 138v-19M59 138v-8M66 138v-15" stroke-linecap="round" />
-              </g>
-              <g class="fig-flow">
-                <path d="M74 38q68 6 96 44" />
-                <path d="M74 89q54 0 96 -4" />
-                <path d="M74 128q68 -8 96 -40" />
-              </g>
-              <g class="fig-solid">
-                <path d="M212 50 244 68v36l-32 18-32-18V68Z" class="fig-hex" />
-              </g>
-              <g class="fig-accent">
-                <circle cx="212" cy="76" r="4" /><circle cx="202" cy="92" r="4" /><circle cx="222" cy="92" r="4" />
-              </g>
-              <g class="fig-faint"><path d="M212 76 202 92M212 76l10 16M202 92h20" /></g>
-              <g class="fig-flow"><path d="M246 86h42" /></g>
-              <g class="fig-tick"><circle cx="294" cy="86" r="3" /></g>
-            </svg>
-          </figure>
-          <div class="topic-body">
-            <span class="topic-index">02</span>
-            <h3>Multimodal learning</h3>
-            <p>Shared representations that connect visual, textual, and temporal signals while preserving their complementary structure.</p>
-            <ul class="tag-row"><li>CLIP</li><li>mixture-of-experts</li></ul>
-          </div>
-        </article>
-
-        <article class="topic-card">
-          <figure class="topic-figure">
-            <svg viewBox="0 0 320 170" role="img" aria-label="An observed series branching into a fan of forecast scenarios">
-              <g class="fig-faint">
-                <path d="M16 142h288M16 28v114" />
-                <path d="M170 28v114" stroke-dasharray="3 5" />
-              </g>
-              <path class="fig-cone" d="M170 86 304 34v104Z" />
-              <g class="fig-flow">
-                <path d="M172 84q40 -24 62 -18t68 -26" />
-                <path d="M172 86q44 8 62 26t68 10" />
-              </g>
-              <path class="fig-series" d="M22 104l16-14 15 20 16-26 15 12 16-22 15 18 16-16 15 14 16-6" />
-              <path class="fig-series fig-series-fore" d="M172 84q38 -6 62 6t68 -22" stroke-dasharray="4 4" />
-              <g class="fig-accent"><circle cx="170" cy="85" r="4.5" /></g>
-              <g class="fig-tick">
-                <circle cx="302" cy="34" r="2.6" /><circle cx="302" cy="68" r="2.6" /><circle cx="302" cy="112" r="2.6" />
-              </g>
-            </svg>
-          </figure>
-          <div class="topic-body">
-            <span class="topic-index">03</span>
-            <h3>Time series analysis</h3>
-            <p>Scenario-level guidance and terminal-step behaviour in diffusion forecasters, where denoising can work against the signal.</p>
-            <ul class="tag-row"><li>forecasting</li><li>guidance</li></ul>
-          </div>
-        </article>
+    <!-- ── News ────────────────────────────────────────────────────────── -->
+    <section class="section band" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Log</p>
+          <h2 id="news-title">News</h2>
+        </div>
+        <ol class="log" data-reveal>
+          <li><time datetime="2026">2026</time><p><a href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener">ScenarioDiff</a> accepted at ICDM 2026.</p><span class="kind">paper</span></li>
+          <li><time datetime="2026">2026</time><p><a href="https://arxiv.org/abs/2608.14067" target="_blank" rel="noopener">When Denoising Hurts</a> is on arXiv.</p><span class="kind">preprint</span></li>
+          <li><time datetime="2026">2026</time><p><a href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener">FastDiSS</a> accepted to Findings of ACL 2026.</p><span class="kind">paper</span></li>
+          <li><time datetime="2026">2026</time><p>Reviewing for ICML 2026 and NeurIPS 2026.</p><span class="kind">service</span></li>
+          <li><time datetime="2026">2026</time><p><a href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener">CLIP-FMoE</a> accepted at ICLR 2026.</p><span class="kind">paper</span></li>
+          <li><time datetime="2025">2025</time><p><a href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener">SBDC</a> accepted at ICCV 2025.</p><span class="kind">paper</span></li>
+          <li><time datetime="2024">2024</time><p>Best Presentation Award for my thesis, SoICT, HUST.</p><span class="kind">award</span></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ── Publications ─────────────────────────────────────── -->
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Research output</p>
-        <h2 id="publications-title">Publications</h2>
-        <p class="section-intro">
-          <span class="author-mark">Bold</span> marks my name; <span class="eq-mark">*</span> denotes equal contribution.
-        </p>
-      </div>
-
-      <ol class="pub-list" data-reveal>
-        <li class="pub">
-          <div class="pub-head">
-            <span class="venue-pill">ICDM</span>
-            <span class="pub-year">2026</span>
-            <span class="pub-rule" aria-hidden="true"></span>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener noreferrer">arXiv</a>
-            </div>
-          </div>
-          <h3><a href="https://arxiv.org/abs/2608.17164" target="_blank" rel="noopener noreferrer">ScenarioDiff: A Scenario-level Guidance Framework for Multimodal Time Series Forecasting</a></h3>
-          <p class="authors">Tuan-Binh Tran<span class="eq-mark">*</span>, <span class="author-mark">Dat Nguyen-Cong</span><span class="eq-mark">*</span>, Duc-Trong Le, Thanh Trung Huynh, Tung Kieu</p>
-          <p class="venue-name">IEEE International Conference on Data Mining, 2026</p>
-          <ul class="tag-row"><li>time series</li><li>multimodal</li><li>guidance</li></ul>
-        </li>
-
-        <li class="pub">
-          <div class="pub-head">
-            <span class="venue-pill">ACL</span>
-            <span class="pub-year">2026</span>
-            <span class="pub-rule" aria-hidden="true"></span>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener noreferrer">arXiv</a>
-            </div>
-          </div>
-          <h3><a href="https://arxiv.org/abs/2604.05551" target="_blank" rel="noopener noreferrer">FastDiSS: Few-step Match Many-step Diffusion Language Model on Sequence-to-Sequence Generation</a></h3>
-          <p class="authors"><span class="author-mark">Dat Nguyen-Cong</span>, Tung Kieu, Hoang Thanh-Tung</p>
-          <p class="venue-name">Findings of the Association for Computational Linguistics, 2026</p>
-          <ul class="tag-row"><li>diffusion LM</li><li>few-step sampling</li></ul>
-          <figure class="pipeline">
-            <a href="images/Pipeline_fastdiss.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the full FastDiSS pipeline as a PDF">
-              <img src="images/pipeline_fastdiss.png" alt="FastDiSS pipeline matching few-step and many-step diffusion language generation" width="1000" height="443" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>Method overview · <a href="images/Pipeline_fastdiss.pdf" target="_blank" rel="noopener noreferrer">full-size PDF</a></figcaption>
-          </figure>
-        </li>
-
-        <li class="pub">
-          <div class="pub-head">
-            <span class="venue-pill">ICLR</span>
-            <span class="pub-year">2026</span>
-            <span class="pub-rule" aria-hidden="true"></span>
-            <div class="pub-links">
-              <a href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener noreferrer">OpenReview</a>
-            </div>
-          </div>
-          <h3><a href="https://openreview.net/forum?id=RErUA45pI9" target="_blank" rel="noopener noreferrer">CLIP-FMoE: Scalable CLIP via Fused Mixture-of-Experts with Enforced Specialization</a></h3>
-          <p class="authors">Luong Tran, Lan-Cuong Nguyen, Huynh Dang Nguyen, <span class="author-mark">Dat Nguyen-Cong</span>, Dung D. Le, Van Nguyen</p>
-          <p class="venue-name">International Conference on Learning Representations, 2026</p>
-          <ul class="tag-row"><li>CLIP</li><li>mixture-of-experts</li><li>scaling</li></ul>
-          <figure class="pipeline">
-            <a href="images/pipeline_clipfmoe.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the CLIP-FMoE pipeline as a PDF">
-              <img src="images/pipeline_clipfmoe.png" alt="CLIP-FMoE pipeline with semantic clustering and specialized fused mixture-of-experts training" width="2400" height="929" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>Method overview · <a href="images/pipeline_clipfmoe.pdf" target="_blank" rel="noopener noreferrer">full-size PDF</a></figcaption>
-          </figure>
-        </li>
-
-        <li class="pub">
-          <div class="pub-head">
-            <span class="venue-pill">ICCV</span>
-            <span class="pub-year">2025</span>
-            <span class="pub-rule" aria-hidden="true"></span>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener noreferrer">arXiv</a>
-            </div>
-          </div>
-          <h3><a href="https://arxiv.org/abs/2508.19581" target="_blank" rel="noopener noreferrer">Guiding Noisy Label Diffusion Models with Score-based Discriminator Correction</a></h3>
-          <p class="authors"><span class="author-mark">Dat Nguyen-Cong</span>, Hieu Tran Bao, Hoang Thanh-Tung</p>
-          <p class="venue-name">IEEE/CVF International Conference on Computer Vision, 2025</p>
-          <ul class="tag-row"><li>diffusion</li><li>noisy labels</li><li>guidance</li></ul>
-          <figure class="pipeline">
-            <a href="images/pipeline_sbdc.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the discriminator-correction pipeline as a PDF">
-              <img src="images/pipeline_sbdc.png" alt="Pipeline for correcting a noisy-label diffusion model using a score-based discriminator" width="1800" height="685" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>Method overview · <a href="images/pipeline_sbdc.pdf" target="_blank" rel="noopener noreferrer">full-size PDF</a></figcaption>
-          </figure>
-        </li>
-      </ol>
-
-      <div class="subsection" data-reveal>
-        <h3 class="subsection-title">Preprints &amp; under review</h3>
-        <ul class="preprint-list">
-          <li>
-            <span class="status-pill">Under review</span>
-            <p><a href="https://arxiv.org/abs/2608.14067" target="_blank" rel="noopener noreferrer">When Denoising Hurts: Rethinking the Terminal Step of Diffusion Time Series Forecasters</a></p>
-            <p class="authors"><span class="author-mark">Dat Nguyen-Cong</span>, Luong Tran, Tung Kieu</p>
-          </li>
-          <li>
-            <span class="status-pill">Under review</span>
-            <p>Balancing Fidelity and Diversity of Synthetic Data Representations in CLIP-based Few-Shot Learning</p>
-            <p class="authors">Thanh Duc Pham, Lan-Cuong Nguyen, <span class="author-mark">Dat Nguyen-Cong</span>, Dung D. Le, Minh-Tan Pham</p>
-          </li>
-          <li>
-            <span class="status-pill">Preprint</span>
-            <p><a href="https://arxiv.org/abs/2502.10954" target="_blank" rel="noopener noreferrer">Learning to Stop Overthinking at Test Time</a></p>
-            <p class="authors">Hieu Tran Bao<span class="eq-mark">*</span>, <span class="author-mark">Nguyen Cong Dat</span><span class="eq-mark">*</span>, Nguyen Duc Anh, Hoang Thanh-Tung</p>
-          </li>
-          <li>
-            <span class="status-pill">Submitted</span>
-            <p>On the Effect of Noisy Data in Diffusion Models</p>
-            <p class="authors"><span class="author-mark">Dat Nguyen-Cong</span>, Hoang Thanh-Tung</p>
-          </li>
-        </ul>
+    <!-- ── Next ────────────────────────────────────────────────────────── -->
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Next</p>
+          <h2 id="next-title">Generation people can inspect and steer</h2>
+          <p class="intro">What I want to work on in a PhD.</p>
+        </div>
+        <div class="next-grid" data-reveal>
+          <article class="next-card">
+            <p class="eyebrow">Multimodal diffusion LMs</p>
+            <h3>Read the hidden steps</h3>
+            <p>Do a model's intermediate predictions show which input it relies on, and can a user correct that in plain language?</p>
+          </article>
+          <article class="next-card">
+            <p class="eyebrow">World models</p>
+            <h3>Steer the simulation</h3>
+            <p>Let people inspect and edit what a generative world model remembers, and change its dynamics with words.</p>
+          </article>
+          <article class="next-card">
+            <p class="eyebrow">Forecasting · in progress</p>
+            <h3>Accuracy early, diversity late</h3>
+            <p>Early stopping costs diversity. Predict clean values in early steps for accuracy, and noise in late ones for diversity. First results keep both.</p>
+          </article>
+        </div>
+        <p class="next-coda" data-reveal>Longer term, I want a research career in academia, and to make AI research more accessible for young researchers in Vietnam.</p>
       </div>
     </section>
 
-    <!-- ── Background ───────────────────────────────────────── -->
-    <section class="section section-last" id="background" aria-labelledby="background-title">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Background</p>
-        <h2 id="background-title">Experience &amp; education</h2>
-      </div>
+    <!-- ── Background ──────────────────────────────────────────────────── -->
+    <section class="section" id="background" aria-labelledby="bg-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Background</p>
+          <h2 id="bg-title">Experience and education</h2>
+        </div>
 
-      <div class="cv-grid" data-reveal>
-        <div class="cv-block">
-          <h3 class="subsection-title">Appointments</h3>
-          <ol class="entry-list">
-            <li>
-              <time>Aug 2023 — Aug 2026</time>
-              <div>
+        <div class="cv-grid" data-reveal>
+          <div class="cv-block">
+            <h3>Experience</h3>
+            <ol class="entries">
+              <li>
                 <h4>AI Research Resident</h4>
-                <p>FPT Software AI Center · Hanoi</p>
-              </div>
-            </li>
-            <li>
-              <time>Dec 2021 — Aug 2024</time>
-              <div>
+                <time>Aug 2023 – Aug 2026</time>
+                <p>FPT Software AI Center. Diffusion LMs, guidance for noisy data, early stopping.</p>
+              </li>
+              <li>
                 <h4>Research Assistant</h4>
-                <p>Data Science Laboratory, BKAI, HUST · Advisors: Khoat Than and Tung Doan</p>
-              </div>
-            </li>
-            <li>
-              <time>Jun 2023 — Feb 2024</time>
-              <div>
+                <time>Dec 2021 – Aug 2024</time>
+                <p>Data Science Lab, HUST, with Khoat Than and Tung Doan. Found tumors by generating healthy tissue with diffusion and comparing it to the scan.</p>
+              </li>
+              <li>
                 <h4>AI Engineer Intern</h4>
-                <p>FPT Camera, FPT Telecom · Hanoi</p>
-              </div>
-            </li>
-          </ol>
+                <time>Jun 2023 – Feb 2024</time>
+                <p>FPT Camera, FPT Telecom. Real-time people tracking on live camera streams.</p>
+              </li>
+            </ol>
 
-          <h3 class="subsection-title">Education</h3>
-          <ol class="entry-list">
-            <li>
-              <time>Oct 2020 — Oct 2024</time>
-              <div>
+            <h3>Education</h3>
+            <ol class="entries">
+              <li>
                 <h4>B.A. in Data Science and Artificial Intelligence</h4>
-                <p>Hanoi University of Science and Technology · GPA 3.8 / 4.0</p>
-              </div>
-            </li>
-          </ol>
-        </div>
+                <time>Oct 2020 – Oct 2024</time>
+                <p>Hanoi University of Science and Technology. GPA 3.8 / 4.0, top 10% of the cohort.</p>
+              </li>
+            </ol>
+          </div>
 
-        <div class="cv-block">
-          <h3 class="subsection-title">Awards</h3>
-          <ol class="entry-list entry-list-tight">
-            <li>
-              <time>2024</time>
-              <div>
-                <h4>Best Presentation Award</h4>
-                <p>School of Information and Communication Technology, HUST</p>
-              </div>
-            </li>
-            <li>
-              <time>2019</time>
-              <div>
-                <h4>Third Prize, Vietnamese National Olympiad in Physics</h4>
-                <p>Tran Phu High School for the Gifted</p>
-              </div>
-            </li>
-            <li>
-              <time>2019</time>
-              <div>
-                <h4>Gold Medal, Regional Physics Contest</h4>
-                <p>Coastal and Northern Delta Areas</p>
-              </div>
-            </li>
-          </ol>
+          <div class="cv-block">
+            <h3>Awards</h3>
+            <ol class="entries">
+              <li><h4>Best Presentation Award</h4><time>2024</time><p>Thesis defense, SoICT, HUST.</p></li>
+              <li><h4>Third Prize, Vietnamese National Physics Olympiad</h4><time>2019</time><p>Tran Phu High School for the Gifted.</p></li>
+              <li><h4>Gold Medal, Regional Physics Contest</h4><time>2019</time><p>Coastal and Northern Delta Areas.</p></li>
+            </ol>
 
-          <h3 class="subsection-title">Talks</h3>
-          <ol class="entry-list entry-list-tight">
-            <li>
-              <time>2026</time>
-              <div><h4>FastDiSS</h4><p>Poster presentation · ACL 2026</p></div>
-            </li>
-            <li>
-              <time>2025</time>
-              <div><h4>Score-based Discriminator Correction</h4><p>Poster presentation · ICCV 2025</p></div>
-            </li>
-          </ol>
+            <h3>Talks</h3>
+            <ol class="entries">
+              <li><h4>FastDiSS</h4><time>2026</time><p>Poster, ACL 2026.</p></li>
+              <li><h4>Score-based Discriminator Correction</h4><time>2025</time><p>Poster, ICCV 2025.</p></li>
+            </ol>
+
+            <h3>Also</h3>
+            <ul class="kit-list">
+              <li><b>Service</b><span>Reviewer, ICML 2026 and NeurIPS 2026</span></li>
+              <li><b>Languages</b><span>Vietnamese (native), English (IELTS 7.0)</span></li>
+              <li><b>Tools</b><span>Python, PyTorch, Hugging Face</span></li>
+            </ul>
+          </div>
         </div>
       </div>
-
-      <dl class="meta-strip" data-reveal>
-        <div><dt>Service</dt><dd>Reviewer — ICML 2026, NeurIPS 2026</dd></div>
-        <div><dt>Languages</dt><dd>Vietnamese (native) · English (IELTS 7.0)</dd></div>
-        <div><dt>Tools</dt><dd>Python · PyTorch · Hugging Face</dd></div>
-      </dl>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <p class="footer-name">Nguyen Cong Dat</p>
-        <p class="footer-links">
-          <a href="mailto:dat27072002@gmail.com">dat27072002@gmail.com</a>
-          <span aria-hidden="true">·</span>
-          <a href="mailto:datnc13@fpt.com">datnc13@fpt.com</a>
-        </p>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="sheet sheet-shadow contact dotgrid" data-reveal>
+        <div>
+          <h2>Working on something similar?</h2>
+          <p>Email me about the papers, a collaboration, or a PhD position.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:dat27072002@gmail.com">dat27072002@gmail.com</a>
+          <a class="btn" href="mailto:datnc13@fpt.com">datnc13@fpt.com</a>
+        </div>
       </div>
-      <p class="footer-meta">Last updated September 2026 · <a href="#about">Back to top</a></p>
+      <div class="colophon">
+        <span>Nguyen Cong Dat · Last updated December 2026</span>
+        <span>Hand-built, no framework. Figures are toys. Numbers come from the papers.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
+  <script src="demos/kit.js" defer></script>
+  <script src="demos/trajectory.js" defer></script>
+  <script src="demos/fastdiss.js" defer></script>
+  <script src="demos/sbdc.js" defer></script>
+  <script src="demos/scenariodiff.js" defer></script>
+  <script src="demos/denoising.js" defer></script>
+  <script src="demos/clipfmoe.js" defer></script>
+  <script src="demos/overthinking.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

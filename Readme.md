@@ -1,59 +1,71 @@
-# Nguyen Cong Dat — Personal Homepage
+# Nguyen Cong Dat · Personal Homepage
 
-A zero-build research homepage: semantic HTML, modern CSS, and one small vanilla
-JavaScript file. No dependencies, no build step, deploys straight to GitHub Pages.
+A zero-build research homepage: one HTML file, one stylesheet, and a few small
+vanilla JavaScript files. No dependencies and no build step. It deploys straight
+to GitHub Pages.
 
 ## Local preview
 
-Open `index.html` directly, or serve the directory with any static server:
+Open `index.html` directly, or serve the folder:
 
 ```bash
 python -m http.server 8000
 ```
 
-## Design system
+## Design
 
-The visual language is adapted from [elevenlabs.io](https://elevenlabs.io): a warm
-cream canvas, hairline borders in place of heavy shadows, pill-shaped controls,
-monospace metadata, and a soft halo ring on hover.
+The page is laid out like a set of assembly instructions, a style borrowed from
+[gitmanual](https://gitmanual.com): cool grey paper, white sheets with 1.5px ink
+outlines, hard offset shadows, one orange accent, numbered steps and spec tables.
+Each paper is a "manual" with the same parts: a one-line takeaway, the problem,
+the fix in three steps, a result table quoting the paper's own numbers, and an
+interactive figure that uses the paper's own kind of data (text, images or time
+series).
 
-All tokens live in `:root` at the top of `style.css`, with a dark override under
+Tokens live in `:root` at the top of `style.css`, with a dark override under
 `:root[data-theme="dark"]` and a matching `prefers-color-scheme` block.
 
-| Token group | Notes |
+| Token | Use |
 | --- | --- |
-| `--page`, `--surface*` | warm cream surfaces (`#f6f4f2` family) |
-| `--ink`, `--muted`, `--faint` | warm greys, not blue-greys |
-| `--line`, `--line-strong` | hairline borders carry most of the structure |
-| `--sand`, `--accent` | venue pills and links |
-| `--shadow-card`, `--shadow-hover` | micro-shadow, then a 4px halo ring on hover |
-| `--display`, `--sans`, `--mono` | Inter Tight / Inter / JetBrains Mono |
+| `--paper`, `--sheet`, `--sheet-2` | page, cards, figure stage |
+| `--ink`, `--pencil`, `--faint` | text and outlines |
+| `--edge`, `--shadow` | outline and hard-shadow colour (they differ in dark mode) |
+| `--accent`, `--accent-ink` | the orange; `--accent-ink` is the AA-safe text version |
+| `--sky`, `--steel` | secondary series, neutral |
+| `--ok`, `--warn`, `--bad` | verdicts only (accepted, under review, wrong) |
+| `--display`, `--sans`, `--mono` | Bricolage Grotesque / Geist / Geist Mono |
 
-Theme choice is stored in `localStorage` under `theme` and applied by an inline
-script in `<head>` so the page never flashes the wrong theme.
-
-## Structure
+## Interactive figures
 
 ```
-index.html   markup + inline SVG research diagrams
-style.css    design tokens, layout, components, responsive rules
-script.js    theme toggle, ambient canvas, scroll reveal, active-nav state
-assets/      CV PDF (served from the hero "CV" button)
-images/      portrait and publication pipeline figures
+demos/kit.js           shared helpers: SVG builder, seeded RNG, slider, toggle, tween
+demos/trajectory.js    Fig. 1, the whole research thread on one toy sampler
+demos/fastdiss.js      Fig. 2, few-step decoding with and without the fix
+demos/sbdc.js          Fig. 3, discriminator guidance on two moons with flipped labels
+demos/scenariodiff.js  Fig. 4, anchor bands bending a forecast fan
+demos/denoising.js     Fig. 5, the terminal-step drift and the label-free stop point
+demos/clipfmoe.js      Fig. 6, clustering, cluster experts, fused MoE
+demos/overthinking.js  Fig. 7, per-input stopping for recurrent nets
 ```
 
-The three research-direction diagrams are inline SVG rather than raster images:
-they stay crisp, weigh nothing, and pick up the theme through CSS custom
-properties (`.fig-*` classes in `style.css`).
+Each file calls `Demos.define(name, factory)`. `script.js` finds every
+`<figure data-demo="name">`, builds it the first time it comes near the
+viewport, and pauses it when it leaves. Before JavaScript runs, each figure shows
+a short text description, so the page reads fine without scripts.
+
+All figures are toys computed from closed-form formulas with seeded randomness.
+They illustrate the method; they never reproduce paper results. Real numbers
+only appear in the spec tables, quoted from the papers.
+
+Rules for a new figure: colours through the `k-*` / `f-*` classes (never hex),
+one short animation per interaction, nothing animating offscreen, a jump to the
+end state under `prefers-reduced-motion`, an `aria-label` on the SVG that
+describes the current state, and legible labels at 360px wide.
 
 ## Updating content
 
-- **CV** — replace `assets/Nguyen-Cong-Dat-CV.pdf`.
-- **Publications** — each is one `<li class="pub">`; the venue pill, year, links,
-  tags, and optional pipeline figure are all plain markup.
-- **Preprints** — `<li>` entries in `.preprint-list`, each with a status pill.
-- **News** — `<li>` entries in `.timeline`; the first item gets the accent dot.
-
-Everything animated is gated behind `prefers-reduced-motion`, and the scroll
-reveal only hides content when JavaScript is running (`.js [data-reveal]`), so
-the page degrades cleanly.
+- **CV**: replace `assets/Nguyen-Cong-Dat-CV.pdf`.
+- **A paper**: copy one `<article class="manual">` block. The sticker is green for
+  accepted (`.sticker`) and amber for under review (`.sticker-warn`).
+- **Preprints**: `<li>` entries in `.minor-list`.
+- **News**: `<li>` entries in `.log`.
