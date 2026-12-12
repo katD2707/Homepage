@@ -111,28 +111,16 @@
             AI Research Resident at FPT Software AI Center, Vietnam.
           </p>
 
-          <ul class="work" aria-label="Research by modality">
-            <li>
-              <span class="work-kind">Language</span>
-              <p><a href="#fastdiss">FastDiSS</a> fixes the training-inference mismatch of self-conditioning, so continuous diffusion language models write text in only a few steps.</p>
-            </li>
-            <li>
-              <span class="work-kind">Images</span>
-              <p><a href="#sbdc">SBDC</a> corrects diffusion models trained on noisy labels after training, without retraining them.</p>
-            </li>
-            <li>
-              <span class="work-kind">Time series</span>
-              <p><a href="#denoising-hurts">When Denoising Hurts</a> reads the intermediate predictions of DDPM/DDIM to stop sampling without labels, making forecasts both more accurate and faster.</p>
-            </li>
-            <li>
-              <span class="work-kind">Multimodal</span>
-              <p><a href="#scenariodiff">ScenarioDiff</a> guides time-series forecasts with LLM-written scenarios. <a href="#clipfmoe">CLIP-FMoE</a> scales vision-language representation learning.</p>
-            </li>
+          <ul class="work" aria-label="Research questions by modality">
+            <li><span class="work-kind">Images</span><p>Can we correct errors learned from mislabeled data while sampling, instead of retraining?</p></li>
+            <li><span class="work-kind">Language</span><p>Why do diffusion language models lose quality when they generate in only a few steps?</p></li>
+            <li><span class="work-kind">Time series</span><p>When do later denoising steps start to hurt a forecast, and when should sampling stop?</p></li>
+            <li><span class="work-kind">Multimodal</span><p>How can text, such as news or captions, guide learning and generation in other modalities?</p></li>
           </ul>
 
           <p class="goal">
-            <b>For my PhD,</b> I want to build diffusion language models that are more
-            controllable, explainable and reliable.
+            <b>For my PhD,</b> I want to make multimodal diffusion models more
+            explainable and trustworthy. <a class="link" href="#next">Future interests ↓</a>
           </p>
 
           <div class="btn-row">
@@ -180,27 +168,22 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Future interests</p>
-          <h2 id="next-title">Generation people can inspect and steer</h2>
-          <p class="intro">What I want to work on in a PhD.</p>
+          <h2 id="next-title">Explainable multimodal generation, with people in the loop</h2>
+          <p class="intro">In my PhD, I want to study how pretrained models' understanding and reasoning can make multimodal generation more explainable, and give people a bigger role in the process.</p>
         </div>
-        <div class="next-grid" data-reveal>
+        <div class="next-grid next-grid-2" data-reveal>
           <article class="next-card">
-            <p class="eyebrow">Multimodal diffusion LMs</p>
-            <h3>Read the hidden steps</h3>
-            <p>Do a model's intermediate predictions show which input it relies on, and can a user correct that in plain language?</p>
+            <p class="eyebrow">Multimodal diffusion language models</p>
+            <h3>What do the hidden steps reveal?</h3>
+            <p>Do a model's intermediate predictions show how it uses each input modality? Can users inspect and correct that interpretation through natural language?</p>
           </article>
           <article class="next-card">
-            <p class="eyebrow">World models</p>
-            <h3>Steer the simulation</h3>
-            <p>Let people inspect and edit what a generative world model remembers, and change its dynamics with words.</p>
-          </article>
-          <article class="next-card">
-            <p class="eyebrow">Forecasting · in progress</p>
-            <h3>Accuracy early, diversity late</h3>
-            <p>Early stopping costs diversity. Predict clean values in early steps for accuracy, and noise in late ones for diversity. First results keep both.</p>
+            <p class="eyebrow">Generative world models</p>
+            <h3>Can people steer the world?</h3>
+            <p>Make world models interpretable and controllable, so users can understand and modify a model's memory and steer its dynamics through natural language.</p>
           </article>
         </div>
-        <p class="next-coda" data-reveal>Longer term, I want a research career in academia, and to make AI research more accessible for young researchers in Vietnam.</p>
+        <p class="next-coda" data-reveal>After my PhD, I aim for a research career in academia, making AI research more accessible and supporting young researchers in Vietnam.</p>
       </div>
     </section>
 
